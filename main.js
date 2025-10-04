@@ -231,87 +231,6 @@ function showError(message) {
     alert(message); //TODO:make better
 }
 
-// Event handlers
-function setupDropZoneHandlers() {
-    // Global drag events to show/hide dropzone
-    document.addEventListener('dragenter', handleDragEnter);
-    document.addEventListener('dragover', handleDragOver);
-    document.addEventListener('dragleave', handleDragLeave);
-    document.addEventListener('drop', handleDrop);
-    
-    // Dropzone click event
-    document.querySelector('.drop-zone').addEventListener('click', () => {
-        document.querySelector('input[name="upload-save-file"]').click();
-    });
-}
-
-function handleDragEnter(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    if (!document.querySelector('.drop-zone').classList.contains('fullscreen')) {
-        document.querySelector('.drop-zone').classList.add('fullscreen');
-        document.querySelector('.drop-zone').style.display = 'flex';
-    }
-}
-
-function handleDragOver(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    document.querySelector('.drop-zone').classList.add('dragover');
-}
-
-function handleDragLeave(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    // Only hide if leaving the window entirely
-    if (!e.relatedTarget || e.relatedTarget === document.body) {
-        document.querySelector('.drop-zone').classList.remove('dragover');
-        document.querySelector('.drop-zone').classList.remove('fullscreen');
-        document.querySelector('.drop-zone').style.display = 'none';
-    }
-}
-
-function handleDrop(e) {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    document.querySelector('.drop-zone').classList.remove('dragover');
-    document.querySelector('.drop-zone').classList.remove('fullscreen');
-    document.querySelector('.drop-zone').style.display = 'none';
-    
-    const files = e.dataTransfer.files;
-    if (files.length > 0) {
-        handleFile(files[0]);
-    }
-}
-
-function setupFileInputHandler() {
-    document.querySelector('input[name="upload-save-file"]').addEventListener('change', (e) => {
-        if (e.target.files.length > 0) {
-            handleFile(e.target.files[0]);
-        }
-    });
-}
-
-//
-function setupButtonHandlers() {
-
-    //
-    document.querySelector('button[data-action="open-save"]').addEventListener('click', () => {
-        document.querySelector('input[name="upload-save-file"]').click();
-    });
-
-    //
-    document.querySelector('a[data-action="open-save"]').addEventListener('click', (event) => {
-        event.preventDefault();
-        document.querySelector('input[name="upload-save-file"]').click();
-    });
-
-}
-
 //
 function setupRotatingTitle() {
 
@@ -331,6 +250,95 @@ function setupRotatingTitle() {
 
     //
     updateTitle();
+
+}
+
+// Setup the open save stuff - drag and drop, button, etc.
+function setupOpenSaveHandlers() {
+
+    //
+    const dropzone = document.querySelector('.drop-zone');
+
+    //
+    const handleDragEnter = function(event) {
+
+        //
+        event.preventDefault();
+        event.stopPropagation();
+        
+        //
+        dropzone.style.display = 'flex';
+        
+    }
+    
+    //
+    const handleDragOver = function(event) {
+
+        //
+        event.preventDefault();
+        event.stopPropagation();
+        
+        //
+        dropzone.classList.add('dragover');
+        
+    }
+    
+    //
+    const handleDragLeave = function(event) {
+
+        //
+        event.preventDefault();
+        event.stopPropagation();
+        
+        // Only hide if leaving the window entirely
+        if (!event.relatedTarget || event.relatedTarget === document.body) {
+            dropzone.classList.remove('dragover');
+            dropzone.style.display = 'none';
+        }
+    }
+    
+    //
+    const handleDrop = function(event) {
+
+        //
+        event.preventDefault();
+        event.stopPropagation();
+        
+        //
+        dropzone.classList.remove('dragover');
+        dropzone.style.display = 'none';
+        
+        //
+        const files = event.dataTransfer.files;
+        if (files.length > 0) {
+            handleFile(files[0]);
+        }
+
+    }
+    
+    //
+    document.querySelector('button[data-action="open-save"]').addEventListener('click', () => {
+        document.querySelector('input[name="upload-save-file"]').click();
+    });
+
+    //
+    document.querySelector('a[data-action="open-save"]').addEventListener('click', (event) => {
+        event.preventDefault();
+        document.querySelector('input[name="upload-save-file"]').click();
+    });
+
+    //
+    document.addEventListener('dragenter', handleDragEnter);
+    document.addEventListener('dragover', handleDragOver);
+    document.addEventListener('dragleave', handleDragLeave);
+    document.addEventListener('drop', handleDrop);
+    
+    //
+    document.querySelector('input[name="upload-save-file"]').addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            handleFile(e.target.files[0]);
+        }
+    });
 
 }
 
@@ -411,10 +419,8 @@ function setupDownloadButton() {
 
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-    setupDropZoneHandlers();
-    setupFileInputHandler();
     setupRotatingTitle();
-    setupButtonHandlers();
+    setupOpenSaveHandlers();
     setupHelpButton();
     setupDownloadButton();
     setupTableSorting();
