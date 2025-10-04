@@ -149,34 +149,11 @@ body {
     border: 2px solid var(--rimworld-border);
     border-radius: 4px;
     padding: 30px;
-    max-width: 600px;
+    max-width: 800px;
     max-height: 80vh;
     overflow-y: auto;
     position: relative;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-}
-
-.help-close {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    background: #000000;
-    color: var(--rimworld-red);
-    border: 1px solid var(--rimworld-border);
-    border-radius: 4px;
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.help-close:hover {
-    background: var(--rimworld-darker);
-    border-color: var(--rimworld-red);
 }
 
 .help-content h2 {
@@ -201,6 +178,20 @@ body {
 .help-content li {
     margin-bottom: 5px;
     line-height: 1.4;
+}
+
+.help-content code {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--rimworld-border);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    color: var(--rimworld-gold);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    display: inline-block;
 }
 
 .drop-zone {

@@ -7,8 +7,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <button class="upload-btn" id="manualUploadBtn">Choose File</button>
-    <button class="help-btn" data-action="show-help">Help</button>
+    <button class="upload-btn" id="manualUploadBtn">Upload Save</button>
+    <button class="help-btn" data-action="show-help">Where is my save file?</button>
     
     <div class="info">
         <h1>RimWorld Pawn Skill Extractor</h1>
@@ -61,39 +61,30 @@
     <div class="help-modal" data-name="help-modal" style="display: none;">
         <div class="help-content">
 
-            <h2>How to find your RimWorld save files</h2>
+            <h2>How to find your save file(s)</h2>
+            <p>RimWorld stores your save files in the following locations depending on your operating system:</p>
+
+            <h3>On Windows</h3>
+            <p><code>%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves</code></p>
             
-            <h3>On Windows (using the in-game button):</h3>
+            <h3>On Linux:</h3>
+            <p><code>~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Saves/</code></p>
+            
+            <h3>On macOS:</h3>
+            <p><code>~/Library/Application Support/RimWorld/Saves/</code></p>
+
+            <h3>Bonus: On Windows (using the in-game button):</h3>
             <ul>
                 <li>Launch RimWorld.</li>
                 <li>Click on Options.</li>
                 <li>Click Open save data folder.</li>
                 <li>This will open the correct save directory for your game.</li>
             </ul>
-            
-            <h3>On Windows (manual navigation)</h3>
-            <ul>
-                <li>Open File Explorer.</li>
-                <li>In the search bar at the top, type <code>%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves</code> and press Enter.</li>
-                <li>If you don't see the AppData folder, click the View tab at the top of the File Explorer window and check the box next to Hidden items.</li>
-                <li>The save files will be in the Saves folder.</li>
-            </ul>
-            
-            <h3>On Linux:</h3>
-            <ul>
-                <li>Navigate to the following path in your terminal or file manager: <code>~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Saves/</code>.</li>
-            </ul>
-            
-            <h3>On macOS:</h3>
-            <ul>
-                <li>Open Finder.</li>
-                <li>Navigate to <code>~/Library/Application Support/RimWorld/Saves/</code>.</li>
-                <li>You may need to use the open command in a shell to see the Library folder: open <code>"~/Library/Application Support/RimWorld/Saves/"</code>.</li>
-            </ul>
 
         </div>
     </div>
 
     <script type="module" src="main.js"></script>
+
 </body>
 </html>
