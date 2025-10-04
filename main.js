@@ -1,0 +1,363 @@
+// RimWorld Pawn Extractor - Main JavaScript
+import { parseRimWorldSave } from './xml-parser.js';
+
+// State management
+let currentFile = null;
+let pawnsData = [];
+
+// Local storage keys
+const STORAGE_KEYS = {
+    PAWNS_DATA: 'rimworld_pawns_data',
+    FILE_INFO: 'rimworld_file_info',
+};
+
+// DOM elements
+const elements = {
+    dropZone: null,
+    fileInput: null,
+    fileInfo: null,
+    fileName: null,
+    clearBtn: null,
+    resultsSection: null,
+    pawnsTableBody: null,
+    downloadBtn: null,
+    errorMessage: null,
+    errorText: null,
+    manualUploadBtn: null,
+};
+
+// Initialize DOM elements
+function initializeElements() {
+    elements.dropZone = document.getElementById('dropZone');
+    elements.fileInput = document.getElementById('fileInput');
+    elements.fileInfo = document.getElementById('fileInfo');
+    elements.fileName = document.getElementById('fileName');
+    elements.clearBtn = document.getElementById('clearBtn');
+    elements.resultsSection = document.getElementById('resultsSection');
+    elements.pawnsTableBody = document.getElementById('pawnsTableBody');
+    elements.downloadBtn = document.getElementById('downloadBtn');
+    elements.errorMessage = document.getElementById('errorMessage');
+    elements.errorText = document.getElementById('errorText');
+    elements.manualUploadBtn = document.getElementById('manualUploadBtn');
+}
+
+// Local storage functions
+function saveToLocalStorage(data, key) {
+    try {
+        localStorage.setItem(key, JSON.stringify(data));
+    } catch (error) {
+        console.warn('Failed to save to localStorage:', error);
+    }
+}
+
+function loadFromLocalStorage(key) {
+    try {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : null;
+    } catch (error) {
+        console.warn('Failed to load from localStorage:', error);
+        return null;
+    }
+}
+
+function clearLocalStorage() {
+    try {
+        localStorage.removeItem(STORAGE_KEYS.PAWNS_DATA);
+        localStorage.removeItem(STORAGE_KEYS.FILE_INFO);
+    } catch (error) {
+        console.warn('Failed to clear localStorage:', error);
+    }
+}
+
+function savePawnsData(pawns, fileName) {
+    const fileInfo = {
+        fileName: fileName,
+        uploadDate: new Date().toISOString(),
+        displayDate: new Date().toLocaleString(),
+    };
+    
+    saveToLocalStorage(pawns, STORAGE_KEYS.PAWNS_DATA);
+    saveToLocalStorage(fileInfo, STORAGE_KEYS.FILE_INFO);
+}
+
+function loadSavedData() {
+    const savedPawns = loadFromLocalStorage(STORAGE_KEYS.PAWNS_DATA);
+    const savedFileInfo = loadFromLocalStorage(STORAGE_KEYS.FILE_INFO);
+    
+    return { savedPawns, savedFileInfo };
+}
+
+function displaySavedFileInfo(fileInfo) {
+    if (fileInfo) {
+        elements.fileName.textContent = `${fileInfo.fileName} (uploaded ${fileInfo.displayDate})`;
+        elements.fileInfo.style.display = 'flex';
+    }
+}
+
+// File handling functions
+function readFileAsText(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.onerror = (e) => reject(e);
+        reader.readAsText(file);
+    });
+}
+
+function validateFile(file) {
+    return file.name.toLowerCase().endsWith('.rws');
+}
+
+async function parseFile(file) {
+    try {
+        showLoading();
+        
+        const text = await readFileAsText(file);
+        const pawns = await parseRimWorldSave(text);
+        
+        pawnsData = pawns;
+        savePawnsData(pawns, file.name);
+        displayPawns(pawns);
+        elements.resultsSection.style.display = 'block';
+        
+    } catch (error) {
+        console.error('Error parsing file:', error);
+        showError('Failed to parse the save file. Please ensure it\'s a valid RimWorld save.');
+    }
+}
+
+function handleFile(file) {
+    if (!validateFile(file)) {
+        showError('Please select a valid RimWorld save file (.rws)');
+        return;
+    }
+    
+    currentFile = file;
+    elements.fileName.textContent = file.name;
+    elements.fileInfo.style.display = 'flex';
+    hideError();
+    
+    parseFile(file);
+}
+
+// UI functions
+function displayPawns(pawns) {
+    elements.pawnsTableBody.innerHTML = '';
+    
+    if (pawns.length === 0) {
+        showError('No pawns found in the save file.');
+        return;
+    }
+    
+    pawns.forEach(pawn => {
+        const row = createPawnRow(pawn);
+        elements.pawnsTableBody.appendChild(row);
+    });
+}
+
+function createPawnRow(pawn) {
+    const row = document.createElement('tr');
+    
+    // Name column
+    const nameCell = document.createElement('td');
+    nameCell.textContent = pawn.name;
+    nameCell.style.fontWeight = 'bold';
+    row.appendChild(nameCell);
+    
+    // Skill columns
+    const skills = ['shooting', 'melee', 'construction', 'mining', 'cooking', 'plants', 'animals', 'crafting', 'artistic', 'medicine', 'social', 'intellectual'];
+    
+    skills.forEach(skill => {
+        const cell = createSkillCell(pawn[skill]);
+        row.appendChild(cell);
+    });
+    
+    return row;
+}
+
+function createSkillCell(skillData) {
+    const cell = document.createElement('td');
+    cell.className = 'skill-cell';
+    
+    const levelSpan = document.createElement('span');
+    levelSpan.className = 'skill-level';
+    levelSpan.textContent = skillData.level;
+    cell.appendChild(levelSpan);
+    
+    if (skillData.passion > 0) {
+        const passionSpan = document.createElement('span');
+        passionSpan.className = 'passion-indicator';
+        passionSpan.textContent = '*'.repeat(skillData.passion);
+        cell.appendChild(passionSpan);
+    }
+    
+    return cell;
+}
+
+// CSV functions
+function generateCSV() {
+    const headers = ['Name', 'Shooting', 'Melee', 'Construction', 'Mining', 'Cooking', 'Plants', 'Animals', 'Crafting', 'Artistic', 'Medicine', 'Social', 'Intellectual'];
+    const skills = ['shooting', 'melee', 'construction', 'mining', 'cooking', 'plants', 'animals', 'crafting', 'artistic', 'medicine', 'social', 'intellectual'];
+    
+    let csv = headers.join(',') + '\n';
+    
+    pawnsData.forEach(pawn => {
+        const row = [pawn.name];
+        
+        skills.forEach(skill => {
+            const value = `${pawn[skill].level}${'*'.repeat(pawn[skill].passion)}`;
+            row.push(value);
+        });
+        
+        csv += row.map(value => `"${value}"`).join(',') + '\n';
+    });
+    
+    return csv;
+}
+
+function downloadCSV() {
+    if (pawnsData.length === 0) {
+        showError('No data to download');
+        return;
+    }
+    
+    const csvContent = generateCSV();
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    
+    if (link.download !== undefined) {
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', `rimworld-pawns-${new Date().toISOString().split('T')[0]}.csv`);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+}
+
+
+
+// UI state functions
+function clearFile() {
+    currentFile = null;
+    pawnsData = [];
+    elements.fileInput.value = '';
+    elements.fileInfo.style.display = 'none';
+    elements.resultsSection.style.display = 'none';
+    clearLocalStorage();
+    hideError();
+}
+
+function showError(message) {
+    elements.errorText.textContent = message;
+    elements.errorMessage.style.display = 'block';
+}
+
+function hideError() {
+    elements.errorMessage.style.display = 'none';
+}
+
+function showLoading() {
+    elements.dropZone.classList.add('loading');
+}
+
+function hideLoading() {
+    elements.dropZone.classList.remove('loading');
+}
+
+// Event handlers
+function setupDropZoneHandlers() {
+    // Global drag events to show/hide dropzone
+    document.addEventListener('dragenter', handleDragEnter);
+    document.addEventListener('dragover', handleDragOver);
+    document.addEventListener('dragleave', handleDragLeave);
+    document.addEventListener('drop', handleDrop);
+    
+    // Dropzone click event
+    elements.dropZone.addEventListener('click', () => {
+        elements.fileInput.click();
+    });
+}
+
+function handleDragEnter(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (!elements.dropZone.classList.contains('fullscreen')) {
+        elements.dropZone.classList.add('fullscreen');
+        elements.dropZone.style.display = 'flex';
+    }
+}
+
+function handleDragOver(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    elements.dropZone.classList.add('dragover');
+}
+
+function handleDragLeave(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // Only hide if leaving the window entirely
+    if (!e.relatedTarget || e.relatedTarget === document.body) {
+        elements.dropZone.classList.remove('dragover');
+        elements.dropZone.classList.remove('fullscreen');
+        elements.dropZone.style.display = 'none';
+    }
+}
+
+function handleDrop(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    elements.dropZone.classList.remove('dragover');
+    elements.dropZone.classList.remove('fullscreen');
+    elements.dropZone.style.display = 'none';
+    
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        handleFile(files[0]);
+    }
+}
+
+function setupFileInputHandler() {
+    elements.fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            handleFile(e.target.files[0]);
+        }
+    });
+}
+
+function setupButtonHandlers() {
+    elements.clearBtn.addEventListener('click', clearFile);
+    elements.downloadBtn.addEventListener('click', downloadCSV);
+    elements.manualUploadBtn.addEventListener('click', () => {
+        elements.fileInput.click();
+    });
+}
+
+// Initialize application
+function initializeApp() {
+    initializeElements();
+    setupDropZoneHandlers();
+    setupFileInputHandler();
+    setupButtonHandlers();
+    loadSavedDataOnStartup();
+}
+
+function loadSavedDataOnStartup() {
+    const { savedPawns, savedFileInfo } = loadSavedData();
+    
+    if (savedPawns && savedPawns.length > 0) {
+        pawnsData = savedPawns;
+        displayPawns(savedPawns);
+        elements.resultsSection.style.display = 'block';
+        displaySavedFileInfo(savedFileInfo);
+    }
+}
+
+// Initialize the application when DOM is loaded
+document.addEventListener('DOMContentLoaded', initializeApp);

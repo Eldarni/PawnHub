@@ -1,0 +1,16 @@
+{
+    "name": "rimworld-pawn-extractor",
+    "version": "1.0.0",
+    "description": "A web application for extracting pawn information from RimWorld save files",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview"
+    },
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+        "vite": "^5.0.0"
+    }
+}

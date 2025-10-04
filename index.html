@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RimWorld Pawn Extractor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🐀 RimWorld Pawn Extractor</h1>
+            <p>Upload your RimWorld save file to extract pawn information</p>
+            <button class="upload-btn" id="manualUploadBtn">📁 Choose File</button>
+
+            <details>
+                <summary>
+
+
+
+                </summary>
+                
+            
+                <h3>On Windows (using the in-game button):</h3>
+                <ul>
+                    <li>Launch RimWorld.</li>
+                    <li>Click on Options.</li>
+                    <li>Click Open save data folder.</li>
+                    <li>This will open the correct save directory for your game.</li>
+                </ul>
+                <h3>On Windows (manual navigation)</h3>
+                <ul>
+                    <li>Open File Explorer. </li>
+                    <li>In the search bar at the top, type %USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves and press Enter. </li>
+                    <li>If you don't see the AppData folder, click the View tab at the top of the File Explorer window and check the box next to Hidden items. </li>
+                    <li>The save files will be in the Saves folder. </li>
+                </ul>
+                <h3>On Linux:</h3>
+                <ul>
+                    <li>Navigate to the following path in your terminal or file manager: ~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Saves/.</li>
+                </ul>
+                <h3>On macOS:</h3>
+                <ul>
+                    <li>Open Finder.</li>
+                    <li>Navigate to ~/Library/Application Support/RimWorld/Saves/.</li>
+                    <li>You may need to use the open command in a shell to see the Library folder: open "~/Library/Application Support/RimWorld/Saves/".</li>
+                </ul>
+            </details>
+
+
+
+
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <div class="upload-icon">📁</div>
+                        <h3>Drop your .rws file here</h3>
+                        <p>or click to browse files</p>
+                        <input type="file" id="fileInput" accept=".rws" hidden>
+                    </div>
+                </div>
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <span id="fileName"></span>
+                    <button class="clear-btn" id="clearBtn">✕</button>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Extracted Pawns</h2>
+                    <button class="download-btn" id="downloadBtn">💾 Download CSV</button>
+                </div>
+                <div class="table-container">
+                    <table id="pawnsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Shooting</th>
+                                <th>Melee</th>
+                                <th>Construction</th>
+                                <th>Mining</th>
+                                <th>Cooking</th>
+                                <th>Plants</th>
+                                <th>Animals</th>
+                                <th>Crafting</th>
+                                <th>Artistic</th>
+                                <th>Medicine</th>
+                                <th>Social</th>
+                                <th>Intellectual</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pawnsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <span id="errorText"></span>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
