@@ -204,87 +204,27 @@ body {
         border-color: var(--rimworld-green);
         color: var(--rimworld-green);
     }
-    
-}
 
+}
 
 .drop-zone {
-    border: 3px dashed var(--rimworld-border);
-    border-radius: 4px;
-    padding: 60px 20px;
-    text-align: center;
-    background: var(--rimworld-darker);
-    cursor: pointer;
-    transition: all 0.3s ease;
-    position: relative;
-    display: none;
-    backdrop-filter: blur(10px);
-}
 
-.drop-zone.fullscreen {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
+    inset: 0;
     z-index: 9999;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(41, 40, 40, 0.95);
+    background: rgba(255, 215, 0, 0.15);
     backdrop-filter: blur(5px);
     border-radius: 0;
     padding: 0;
-}
 
-.drop-zone:hover {
-    background: var(--rimworld-dark-bg);
-    border-color: var(--rimworld-gold);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
-}
+    h3 {
+        font-size: 3em;
+        color: var(--rimworld-gold);
+    }
 
-.drop-zone.dragover {
-    background: rgba(255, 215, 0, 0.1);
-    border-color: var(--rimworld-gold);
-    transform: scale(1.02);
-}
-
-.drop-zone.fullscreen.dragover {
-    background: rgba(255, 215, 0, 0.15);
-    border-color: var(--rimworld-gold);
-    transform: none;
-}
-
-.upload-icon {
-    font-size: 4em;
-    margin-bottom: 20px;
-    opacity: 0.7;
-}
-
-.drop-zone.fullscreen .upload-icon {
-    font-size: 6em;
-    margin-bottom: 30px;
-}
-
-.drop-zone-content h3 {
-    font-size: 1.8em;
-    color: var(--rimworld-gold);
-    margin-bottom: 10px;
-}
-
-.drop-zone.fullscreen .drop-zone-content h3 {
-    font-size: 3em;
-    margin-bottom: 20px;
-}
-
-.drop-zone-content p {
-    font-size: 1.1em;
-    color: var(--rimworld-text-muted);
-}
-
-.drop-zone.fullscreen .drop-zone-content p {
-    font-size: 1.5em;
 }
 
 .file-info {
