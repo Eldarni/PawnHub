@@ -1,6 +1,43 @@
 // RimWorld Pawn Extractor - Main JavaScript
 import { parseRimWorldSave } from './xml-parser.js';
 
+//
+const titles = [
+    'Pawn Be Good Now',
+    'RimWorld Pawn Skill Extractor',
+    'SkillScanner 3000',
+    'RimSave Analyzer',
+    'Know Thy Pawn',
+    'Pawnalyzer',
+    'Rimsight',
+    'Pawn Peek',
+    'Skillz of the Rim',
+    'The Rim Reaper',
+    'StatStalker',
+    'RimData Forge',
+    'PawnHub',
+    'RimSkillz',
+    'Big Brain Colonist',
+    'RimStatz',
+    'Skill Issue Viewer',
+    'Pawn.exe',
+    'RimWorld Save Sniffer',
+    'The Rim Reaper',
+    'Rimalyzer',
+    'Colonist Skillz 4 Dayz',
+    'RimJob Market',
+    'Skillz or Killz',
+    'PawnStar',
+    'SkillzCheck.exe',
+    'RimLeaks',
+    'Pawnalyzer Deluxe™',
+    'RimWorld Talent Solutions',
+    'Pawn Performance Analytics',
+    'The Colonist Competency Index',
+    'RimWorld Workforce Insights',
+    'PawnIQ',
+];
+
 // Store the current data we have loaded (mainly for sorting)
 let pawnsData = [];
 
@@ -386,6 +423,28 @@ function setupButtonHandlers() {
 }
 
 //
+function setupRotatingTitle() {
+
+    //
+    const title = document.querySelector('[data-name="main-title"]');
+    
+    //
+    const random_int = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    //
+    const updateTitle = () => {
+        document.title =title.textContent = titles[random_int(0, titles.length - 1)];
+        setTimeout(updateTitle, 1000 * random_int(20, 60));
+    }
+
+    //
+    updateTitle();
+
+}
+
+//
 function setupHelpButton() {
 
     //
@@ -477,6 +536,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeElements();
     setupDropZoneHandlers();
     setupFileInputHandler();
+    setupRotatingTitle();
     setupButtonHandlers();
     setupHelpButton();
     setupDownloadButton();
