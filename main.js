@@ -368,10 +368,21 @@ function setupFileInputHandler() {
 
 //
 function setupButtonHandlers() {
-    elements.clearBtn.addEventListener('click', clearFile);
-    elements.manualUploadBtn.addEventListener('click', () => {
+
+    //
+    document.querySelector('button[data-action="open-save"]').addEventListener('click', () => {
         elements.fileInput.click();
     });
+
+    //
+    document.querySelector('a[data-action="open-save"]').addEventListener('click', (event) => {
+        event.preventDefault();
+        elements.fileInput.click();
+    });
+
+    //
+    elements.clearBtn.addEventListener('click', clearFile);
+
 }
 
 //
