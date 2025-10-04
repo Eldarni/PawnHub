@@ -45,12 +45,6 @@ let pawnsData = [];
 let currentSortColumn = null;
 let currentSortDirection = 'asc';
  
-// Local storage keys
-const STORAGE_KEYS = {
-    PAWNS_DATA: 'rimworld_pawns_data',
-    FILE_INFO: 'rimworld_file_info',
-};
-
 // DOM elements
 const elements = {
     dropZone: null,
@@ -81,59 +75,6 @@ function initializeElements() {
     elements.manualUploadBtn = document.getElementById('manualUploadBtn');
 }
 
-// Local storage functions
-function saveToLocalStorage(data, key) {
-    try {
-        localStorage.setItem(key, JSON.stringify(data));
-    } catch (error) {
-        console.warn('Failed to save to localStorage:', error);
-    }
-}
-
-function loadFromLocalStorage(key) {
-    try {
-        const data = localStorage.getItem(key);
-        return data ? JSON.parse(data) : null;
-    } catch (error) {
-        console.warn('Failed to load from localStorage:', error);
-        return null;
-    }
-}
-
-function clearLocalStorage() {
-    try {
-        localStorage.removeItem(STORAGE_KEYS.PAWNS_DATA);
-        localStorage.removeItem(STORAGE_KEYS.FILE_INFO);
-    } catch (error) {
-        console.warn('Failed to clear localStorage:', error);
-    }
-}
-
-function savePawnsData(pawns, fileName) {
-    const fileInfo = {
-        fileName: fileName,
-        uploadDate: new Date().toISOString(),
-        displayDate: new Date().toLocaleString(),
-    };
-    
-    saveToLocalStorage(pawns, STORAGE_KEYS.PAWNS_DATA);
-    saveToLocalStorage(fileInfo, STORAGE_KEYS.FILE_INFO);
-}
-
-function loadSavedData() {
-    const savedPawns = loadFromLocalStorage(STORAGE_KEYS.PAWNS_DATA);
-    const savedFileInfo = loadFromLocalStorage(STORAGE_KEYS.FILE_INFO);
-    
-    return { savedPawns, savedFileInfo };
-}
-
-function displaySavedFileInfo(fileInfo) {
-    if (fileInfo) {
-        elements.fileName.textContent = `${fileInfo.fileName} (uploaded ${fileInfo.displayDate})`;
-        elements.fileInfo.style.display = 'flex';
-    }
-}
-
 // File handling functions
 function readFileAsText(file) {
     return new Promise((resolve, reject) => {
@@ -150,14 +91,18 @@ function validateFile(file) {
 
 async function parseFile(file) {
     try {
-        showLoading();
         
+        //
         const text = await readFileAsText(file);
         const pawns = await parseRimWorldSave(text);
         
+        //
         pawnsData = pawns;
-        savePawnsData(pawns, file.name);
+
+        //
         displayPawns(pawns);
+
+        //
         elements.resultsSection.style.display = 'block';
         
     } catch (error) {
@@ -167,16 +112,16 @@ async function parseFile(file) {
 }
 
 function handleFile(file) {
+
+    //    
     if (!validateFile(file)) {
         showError('Please select a valid RimWorld save file (.rws)');
         return;
     }
-    
-    currentFile = file;
-    elements.fileName.textContent = file.name;
-    elements.fileInfo.style.display = 'flex';
-    
+        
+    //
     parseFile(file);
+
 }
 
 // Display the main table with the pawns and their skills
@@ -312,30 +257,8 @@ function sortTable(sortType, columnIndex, skillName = null) {
 
 }
 
-
-
-
-
-// UI state functions
-function clearFile() {
-    currentFile = null;
-    pawnsData = [];
-    elements.fileInput.value = '';
-    elements.fileInfo.style.display = 'none';
-    elements.resultsSection.style.display = 'none';
-    clearLocalStorage();
-}
-
 function showError(message) {
     alert(message); //TODO:make better
-}
-
-function showLoading() {
-    elements.dropZone.classList.add('loading');
-}
-
-function hideLoading() {
-    elements.dropZone.classList.remove('loading');
 }
 
 // Event handlers
@@ -416,9 +339,6 @@ function setupButtonHandlers() {
         event.preventDefault();
         elements.fileInput.click();
     });
-
-    //
-    elements.clearBtn.addEventListener('click', clearFile);
 
 }
 
@@ -519,18 +439,6 @@ function setupDownloadButton() {
     });
 }
 
-//
-function loadSavedDataOnStartup() {
-    const { savedPawns, savedFileInfo } = loadSavedData();
-    
-    if (savedPawns && savedPawns.length > 0) {
-        pawnsData = savedPawns;
-        displayPawns(savedPawns);
-        elements.resultsSection.style.display = 'block';
-        displaySavedFileInfo(savedFileInfo);
-    }
-}
-
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     initializeElements();
@@ -541,5 +449,4 @@ document.addEventListener('DOMContentLoaded', () => {
     setupHelpButton();
     setupDownloadButton();
     setupTableSorting();
-    loadSavedDataOnStartup();
 });

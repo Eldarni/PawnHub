@@ -236,36 +236,6 @@ body {
 
 }
 
-.file-info {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--rimworld-darker);
-    padding: 15px 20px;
-    border-radius: 4px;
-    margin-bottom: 20px;
-    border-left: 4px solid var(--rimworld-green);
-    border: 1px solid var(--rimworld-border);
-    backdrop-filter: blur(10px);
-}
-
-.clear-btn {
-    background: #000000;
-    color: var(--rimworld-red);
-    border: 1px solid var(--rimworld-border);
-    border-radius: 4px;
-    width: 30px;
-    height: 30px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: all 0.3s ease;
-}
-
-.clear-btn:hover {
-    background: var(--rimworld-darker);
-    border-color: var(--rimworld-red);
-}
-
 .results-section {
     border: 2px solid var(--rimworld-border);
     border-radius: 3px;
