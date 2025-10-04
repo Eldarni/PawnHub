@@ -63,7 +63,7 @@ body {
     min-height: 100vh;
     color: var(--rimworld-text);
     position: relative;
-    max-width: 1200px;
+    max-width: 1500px;
     margin: 0 auto;
     padding: 20px;
 }
@@ -289,11 +289,36 @@ th {
     top: 0;
     z-index: 10;
     border-bottom: 2px solid var(--rimworld-border);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
 
     &:not(:first-child) {
         border-inline-start: 1px solid color-mix(in srgb, var(--rimworld-border) 30%, transparent);
     }
 
+    &:hover {
+        background: var(--rimworld-darker);
+    }
+
+    &::after {
+        content: " ↕";
+        opacity: 0.5;
+        font-size: 0.8em;
+    }
+
+    &.sort-asc::after {
+        content: " ↑";
+        opacity: 1;
+        color: var(--rimworld-gold);
+    }
+
+    &.sort-desc::after {
+        content: " ↓";
+        opacity: 1;
+        color: var(--rimworld-gold);
+    }
 }
 
 td {

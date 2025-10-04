@@ -1,10 +1,13 @@
 // RimWorld Pawn Extractor - Main JavaScript
 import { parseRimWorldSave } from './xml-parser.js';
 
-// State management
-let currentFile = null;
+// Store the current data we have loaded (mainly for sorting)
 let pawnsData = [];
 
+// Sorting functionality
+let currentSortColumn = null;
+let currentSortDirection = 'asc';
+ 
 // Local storage keys
 const STORAGE_KEYS = {
     PAWNS_DATA: 'rimworld_pawns_data',
@@ -212,7 +215,68 @@ function displayPawns(pawns) {
         pawnsTableBody.appendChild(row);
 
     });
+
 }
+
+//
+function setupTableSorting() {
+    document.querySelectorAll('[data-name="pawns-table"] th').forEach((header, index) => {
+        if (index === 0) {
+            header.classList.add('sortable');
+            header.addEventListener('click', () => sortTable('name', index));
+        } else {
+            header.classList.add('sortable');
+            header.addEventListener('click', () => sortTable('skill', index, header.dataset.columnName));
+        }
+    });
+}
+
+//
+function sortTable(sortType, columnIndex, skillName = null) {
+    
+    //
+    const headers = document.querySelectorAll('[data-name="pawns-table"] th');
+    
+    //
+    headers.forEach(header => {
+        header.classList.remove('sort-asc', 'sort-desc');
+    });
+    
+    //
+    if (currentSortColumn === columnIndex) {
+        currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+        currentSortDirection = ((columnIndex === 0) ? 'asc' : 'desc');
+    }
+    
+    //
+    currentSortColumn = columnIndex;
+    
+    // Add sort class to current header
+    headers[columnIndex].classList.add(`sort-${currentSortDirection}`);
+    
+    // Sort the data
+    let sortedPawns;
+    
+    if (sortType === 'name') {
+        sortedPawns = [...pawnsData].sort((a, b) => {
+            const result = a.name.localeCompare(b.name);
+            return currentSortDirection === 'asc' ? result : -result;
+        });
+    } else if (sortType === 'skill' && skillName) {
+        sortedPawns = [...pawnsData].sort((a, b) => {
+            const result = a[skillName].level - b[skillName].level;
+            return currentSortDirection === 'asc' ? result : -result;
+        });
+    } 
+    
+    //
+    displayPawns(sortedPawns);
+
+}
+
+
+
 
 
 // UI state functions
@@ -405,5 +469,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setupButtonHandlers();
     setupHelpButton();
     setupDownloadButton();
+    setupTableSorting();
     loadSavedDataOnStartup();
 });
