@@ -139,59 +139,81 @@ function handleFile(file) {
     parseFile(file);
 }
 
-// UI functions
+// Display the main table with the pawns and their skills
 function displayPawns(pawns) {
-    elements.pawnsTableBody.innerHTML = '';
+
+    //
+    const pawnsTableBody = document.querySelector('[data-name="pawns-table"] tbody');
+
+    //
+    pawnsTableBody.innerHTML = '';
     
+    //
     if (pawns.length === 0) {
         showError('No pawns found in the save file.');
         return;
     }
     
+    //
     pawns.forEach(pawn => {
-        const row = createPawnRow(pawn);
-        elements.pawnsTableBody.appendChild(row);
+        
+        //
+        const row = document.createElement('tr');
+        
+        //
+        const nameCell = document.createElement('td');
+        nameCell.textContent = pawn.name;
+        row.appendChild(nameCell);
+        
+        //skills
+        const skills = ['shooting', 'melee', 'construction', 'mining', 'cooking', 'plants', 'animals', 'crafting', 'artistic', 'medicine', 'social', 'intellectual'];
+        
+        //i also want to highlight the best 3 and worst 3 skills - with a different color (but i also want to ignore shooting and melee)
+        const bestSkills = Array.from(skills).filter(skill => skill !== 'shooting' && skill !== 'melee').sort((a, b) => pawn[b].level - pawn[a].level).slice(0, 3);
+        const worstSkills = Array.from(skills).filter(skill => skill !== 'shooting' && skill !== 'melee').sort((a, b) => pawn[a].level - pawn[b].level).slice(0, 3);
+
+        //
+        skills.forEach(skill => {
+
+            //
+            const cell = document.createElement('td');
+
+            //
+            if (bestSkills.includes(skill)) {
+                cell.classList.add('best-skill');
+            }
+
+            //
+            if (worstSkills.includes(skill)) {
+                cell.classList.add('worst-skill');
+            }
+
+            //
+            cell.setAttribute('title', pawn[skill].level);
+            cell.setAttribute('data-level', pawn[skill].level);
+            cell.setAttribute('data-passion', pawn[skill].passion);
+
+            //
+            const passionSpan = document.createElement('span');
+            passionSpan.textContent = '*'.repeat(pawn[skill].passion);
+            cell.appendChild(passionSpan);
+
+            //
+            const levelSpan = document.createElement('span');
+            levelSpan.textContent = pawn[skill].level;
+            cell.appendChild(levelSpan);
+
+            //
+            row.appendChild(cell);
+
+        });
+
+        //
+        pawnsTableBody.appendChild(row);
+
     });
 }
 
-function createPawnRow(pawn) {
-    const row = document.createElement('tr');
-    
-    // Name column
-    const nameCell = document.createElement('td');
-    nameCell.textContent = pawn.name;
-    nameCell.style.fontWeight = 'bold';
-    row.appendChild(nameCell);
-    
-    // Skill columns
-    const skills = ['shooting', 'melee', 'construction', 'mining', 'cooking', 'plants', 'animals', 'crafting', 'artistic', 'medicine', 'social', 'intellectual'];
-    
-    skills.forEach(skill => {
-        const cell = createSkillCell(pawn[skill]);
-        row.appendChild(cell);
-    });
-    
-    return row;
-}
-
-function createSkillCell(skillData) {
-    const cell = document.createElement('td');
-    cell.className = 'skill-cell';
-    
-    const levelSpan = document.createElement('span');
-    levelSpan.className = 'skill-level';
-    levelSpan.textContent = skillData.level;
-    cell.appendChild(levelSpan);
-    
-    if (skillData.passion > 0) {
-        const passionSpan = document.createElement('span');
-        passionSpan.className = 'passion-indicator';
-        passionSpan.textContent = '*'.repeat(skillData.passion);
-        cell.appendChild(passionSpan);
-    }
-    
-    return cell;
-}
 
 // UI state functions
 function clearFile() {

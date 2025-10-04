@@ -257,27 +257,26 @@ body {
 }
 
 .results-section {
-    background: var(--rimworld-darker);
-    border-radius: 4px;
-    padding: 30px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     border: 2px solid var(--rimworld-border);
-    backdrop-filter: blur(10px);
-    margin-top: 20px;
-}
-
-
-
-.table-container {
-    overflow-x: auto;
-    border-radius: 4px;
-    border: 1px solid var(--rimworld-border);
+    border-radius: 3px;
+    background: var(--rimworld-darker);
+    padding: 2rem;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
     background: var(--rimworld-dark-bg);
+    border: 1px solid var(--rimworld-border);
+}
+
+tbody tr:nth-child(even) {
+    background: var(--rimworld-darker);
+}
+
+tbody tr:hover {
+    background: rgba(255, 215, 0, 0.1);
+    transition: all 0.2s ease;
 }
 
 th {
@@ -290,45 +289,59 @@ th {
     top: 0;
     z-index: 10;
     border-bottom: 2px solid var(--rimworld-border);
+
+    &:not(:first-child) {
+        border-inline-start: 1px solid color-mix(in srgb, var(--rimworld-border) 30%, transparent);
+    }
+
 }
 
 td {
-    padding: 12px 10px;
-    border-bottom: 1px solid var(--rimworld-border);
+    padding: 0.75rem;
+    border-block-end: 1px solid var(--rimworld-border);
     vertical-align: middle;
     color: var(--rimworld-text);
-}
 
-tbody tr:nth-child(even) {
-    background: var(--rimworld-darker);
-}
+    &:not(:first-child) {
+        text-align: right;
+        border-inline-start: 1px solid color-mix(in srgb, var(--rimworld-border) 30%, transparent);
+    }
 
-tbody tr:hover {
-    background: rgba(255, 215, 0, 0.1);
-    transform: scale(1.01);
-    transition: all 0.2s ease;
-}
+    &.best-skill {
+        background-color: color-mix(in srgb, var(--rimworld-green) 20%, transparent);
+    }
 
-.skill-level {
-    font-weight: bold;
-    color: var(--rimworld-text);
-}
+    &.worst-skill {
+        background-color: color-mix(in srgb, var(--rimworld-red) 20%, transparent);
+    }
 
-.passion-indicator {
-    color: var(--rimworld-gold);
-    font-weight: bold;
+    span:nth-child(1) {
+        color: var(--rimworld-gold);
+        font-weight: bold;
+    }
+
+    span:nth-child(2) {
+        font-size: 1.2em;
+        font-weight: bold;
+        color: var(--rimworld-text);
+    }
+
+    &[data-level="0"] span {
+        opacity: 0.2;
+    }
+
 }
 
 .download-btn {
-    background: #000000;
-    color: var(--rimworld-gold);
     border: 2px solid var(--rimworld-border);
-    padding: 12px 24px;
-    border-radius: 4px;
+    border-radius: 3px;
+    background: #000000;
+    padding: 1rem;
+    color: var(--rimworld-gold);
     cursor: pointer;
     font-size: 1.1em;
     transition: all 0.3s ease;
-    margin-top: 20px;
+    margin-top: 1.5rem;
     width: 100%;
     text-align: center;
 }
