@@ -331,23 +331,7 @@ function setupFileInputHandler() {
     });
 }
 
-
-
 //
-document.querySelector('button[data-action="show-help"]').addEventListener('click', () => {
-    document.querySelector('[data-name="help-modal"]').style.display = null;
-});
-
-//close the model, by clicking anywhere on the background
-document.querySelector('[data-name="help-modal"]').addEventListener('click', (e) => {
-    if (e.target === document.querySelector('[data-name="help-modal"]')) {
-        document.querySelector('[data-name="help-modal"]').style.display = 'none';
-    }
-});
-
-
-
-
 function setupButtonHandlers() {
     elements.clearBtn.addEventListener('click', clearFile);
     elements.downloadBtn.addEventListener('click', downloadCSV);
@@ -356,15 +340,42 @@ function setupButtonHandlers() {
     });
 }
 
-// Initialize application
-function initializeApp() {
-    initializeElements();
-    setupDropZoneHandlers();
-    setupFileInputHandler();
-    setupButtonHandlers();
-    loadSavedDataOnStartup();
+//
+function setupHelpButton() {
+
+    //
+    document.querySelector('button[data-action="show-help"]').addEventListener('click', () => {
+        document.querySelector('[data-name="help-modal"]').style.display = null;
+    });
+
+    //
+    document.querySelector('[data-name="help-modal"]').addEventListener('click', (e) => {
+        if (e.target === document.querySelector('[data-name="help-modal"]')) {
+            document.querySelector('[data-name="help-modal"]').style.display = 'none';
+        }
+    });
+
+    //
+    document.querySelectorAll('.help-content code').forEach(codeElement => {
+        codeElement.addEventListener('click', async () => {
+
+            //
+            await navigator.clipboard.writeText(codeElement.textContent);
+            
+            //
+            codeElement.classList.add('copied');
+            
+            //
+            setTimeout(() => {
+                codeElement.classList.remove('copied');
+            }, 2000);
+            
+        });
+    });
+
 }
 
+//
 function loadSavedDataOnStartup() {
     const { savedPawns, savedFileInfo } = loadSavedData();
     
@@ -377,4 +388,11 @@ function loadSavedDataOnStartup() {
 }
 
 // Initialize the application when DOM is loaded
-document.addEventListener('DOMContentLoaded', initializeApp);
+document.addEventListener('DOMContentLoaded', () => {
+    initializeElements();
+    setupDropZoneHandlers();
+    setupFileInputHandler();
+    setupButtonHandlers();
+    setupHelpButton();
+    loadSavedDataOnStartup();
+});

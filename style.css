@@ -192,7 +192,21 @@ body {
     position: relative;
     transition: all 0.3s ease;
     display: inline-block;
+
+    &:hover {
+        background: rgba(0, 0, 0, 0.5);
+        border-color: var(--rimworld-gold);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    &.copied {
+        background: rgba(34, 139, 34, 0.2);
+        border-color: var(--rimworld-green);
+        color: var(--rimworld-green);
+    }
+    
 }
+
 
 .drop-zone {
     border: 3px dashed var(--rimworld-border);
