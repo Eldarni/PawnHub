@@ -44,36 +44,6 @@ let pawnsData = [];
 // Sorting functionality
 let currentSortColumn = null;
 let currentSortDirection = 'asc';
- 
-// DOM elements
-const elements = {
-    dropZone: null,
-    fileInput: null,
-    fileInfo: null,
-    fileName: null,
-    clearBtn: null,
-    resultsSection: null,
-    pawnsTableBody: null,
-    downloadBtn: null,
-    errorMessage: null,
-    errorText: null,
-    manualUploadBtn: null,
-};
-
-// Initialize DOM elements
-function initializeElements() {
-    elements.dropZone = document.getElementById('dropZone');
-    elements.fileInput = document.getElementById('fileInput');
-    elements.fileInfo = document.getElementById('fileInfo');
-    elements.fileName = document.getElementById('fileName');
-    elements.clearBtn = document.getElementById('clearBtn');
-    elements.resultsSection = document.getElementById('resultsSection');
-    elements.pawnsTableBody = document.getElementById('pawnsTableBody');
-    elements.downloadBtn = document.getElementById('downloadBtn');
-    elements.errorMessage = document.getElementById('errorMessage');
-    elements.errorText = document.getElementById('errorText');
-    elements.manualUploadBtn = document.getElementById('manualUploadBtn');
-}
 
 // File handling functions
 function readFileAsText(file) {
@@ -103,7 +73,7 @@ async function parseFile(file) {
         displayPawns(pawns);
 
         //
-        elements.resultsSection.style.display = 'block';
+        document.querySelector('.results-section').style.display = 'block';
         
     } catch (error) {
         console.error('Error parsing file:', error);
@@ -270,8 +240,8 @@ function setupDropZoneHandlers() {
     document.addEventListener('drop', handleDrop);
     
     // Dropzone click event
-    elements.dropZone.addEventListener('click', () => {
-        elements.fileInput.click();
+    document.querySelector('.drop-zone').addEventListener('click', () => {
+        document.querySelector('input[name="upload-save-file"]').click();
     });
 }
 
@@ -279,9 +249,9 @@ function handleDragEnter(e) {
     e.preventDefault();
     e.stopPropagation();
     
-    if (!elements.dropZone.classList.contains('fullscreen')) {
-        elements.dropZone.classList.add('fullscreen');
-        elements.dropZone.style.display = 'flex';
+    if (!document.querySelector('.drop-zone').classList.contains('fullscreen')) {
+        document.querySelector('.drop-zone').classList.add('fullscreen');
+        document.querySelector('.drop-zone').style.display = 'flex';
     }
 }
 
@@ -289,7 +259,7 @@ function handleDragOver(e) {
     e.preventDefault();
     e.stopPropagation();
     
-    elements.dropZone.classList.add('dragover');
+    document.querySelector('.drop-zone').classList.add('dragover');
 }
 
 function handleDragLeave(e) {
@@ -298,9 +268,9 @@ function handleDragLeave(e) {
     
     // Only hide if leaving the window entirely
     if (!e.relatedTarget || e.relatedTarget === document.body) {
-        elements.dropZone.classList.remove('dragover');
-        elements.dropZone.classList.remove('fullscreen');
-        elements.dropZone.style.display = 'none';
+        document.querySelector('.drop-zone').classList.remove('dragover');
+        document.querySelector('.drop-zone').classList.remove('fullscreen');
+        document.querySelector('.drop-zone').style.display = 'none';
     }
 }
 
@@ -308,9 +278,9 @@ function handleDrop(e) {
     e.preventDefault();
     e.stopPropagation();
     
-    elements.dropZone.classList.remove('dragover');
-    elements.dropZone.classList.remove('fullscreen');
-    elements.dropZone.style.display = 'none';
+    document.querySelector('.drop-zone').classList.remove('dragover');
+    document.querySelector('.drop-zone').classList.remove('fullscreen');
+    document.querySelector('.drop-zone').style.display = 'none';
     
     const files = e.dataTransfer.files;
     if (files.length > 0) {
@@ -319,7 +289,7 @@ function handleDrop(e) {
 }
 
 function setupFileInputHandler() {
-    elements.fileInput.addEventListener('change', (e) => {
+    document.querySelector('input[name="upload-save-file"]').addEventListener('change', (e) => {
         if (e.target.files.length > 0) {
             handleFile(e.target.files[0]);
         }
@@ -331,13 +301,13 @@ function setupButtonHandlers() {
 
     //
     document.querySelector('button[data-action="open-save"]').addEventListener('click', () => {
-        elements.fileInput.click();
+        document.querySelector('input[name="upload-save-file"]').click();
     });
 
     //
     document.querySelector('a[data-action="open-save"]').addEventListener('click', (event) => {
         event.preventDefault();
-        elements.fileInput.click();
+        document.querySelector('input[name="upload-save-file"]').click();
     });
 
 }
@@ -441,7 +411,6 @@ function setupDownloadButton() {
 
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-    initializeElements();
     setupDropZoneHandlers();
     setupFileInputHandler();
     setupRotatingTitle();
