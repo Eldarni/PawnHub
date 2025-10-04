@@ -1,16 +1,18 @@
-/* RimWorld dark theme color scheme */
+/* RimWorld dark theme color scheme - extracted from background image */
 :root {
-    --rimworld-dark-bg: #292828;
-    --rimworld-darker: #1a1a1a;
-    --rimworld-light: #D2B48C;
-    --rimworld-gold: #FFD700;
-    --rimworld-red: #8B0000;
-    --rimworld-green: #228B22;
-    --rimworld-blue: #4169E1;
-    --rimworld-gray: #696969;
-    --rimworld-text: #e0e0e0;
-    --rimworld-text-muted: #a0a0a0;
-    --rimworld-border: #404040;
+    --rimworld-dark-bg: rgba(41, 40, 40, 0.85);
+    --rimworld-darker: rgba(26, 26, 26, 0.9);
+    --rimworld-light: #C8A882;
+    --rimworld-gold: #E6C547;
+    --rimworld-red: #A52A2A;
+    --rimworld-green: #2F7D32;
+    --rimworld-blue: #3F51B5;
+    --rimworld-gray: #8D8D8D;
+    --rimworld-text: #F5F5DC;
+    --rimworld-text-muted: #B8B8A8;
+    --rimworld-border: #5A5A5A;
+    --rimworld-accent: #8B7355;
+    --rimworld-warm: #D4AF8C;
 }
 
 * {
@@ -24,66 +26,181 @@ body {
     background: var(--rimworld-dark-bg);
     min-height: 100vh;
     color: var(--rimworld-text);
+    position: relative;
 }
 
-.container {
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('./assets/background.png');
+    background-position: bottom center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    pointer-events: none;
+    z-index: -2;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--rimworld-dark-bg);
+    min-height: 100vh;
+    color: var(--rimworld-text);
+    position: relative;
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
 }
 
-.header {
-    text-align: center;
-    margin-bottom: 40px;
-    padding: 30px;
-    background: var(--rimworld-darker);
-    border-radius: 4px;
-    border: 2px solid var(--rimworld-border);
+.upload-btn, .help-btn {
+    position: fixed;
+    top: 20px;
+    z-index: 100;
 }
 
-.header h1 {
+.upload-btn {
+    left: 20px;
+}
+
+.help-btn {
+    right: 20px;
+}
+
+.info {
+    text-align: center;
+    margin: 80px 0 40px 0;
+    padding: 0 100px;
+}
+
+.info h1 {
     font-size: 2.5em;
     color: var(--rimworld-gold);
     margin-bottom: 10px;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-.header p {
+.info p {
     font-size: 1.2em;
     color: var(--rimworld-text-muted);
 }
 
-.upload-btn {
+.upload-btn, .help-btn {
     background: #000000;
     color: var(--rimworld-gold);
     border: 2px solid var(--rimworld-border);
-    padding: 15px 30px;
+    padding: 12px 20px;
     border-radius: 4px;
     cursor: pointer;
-    font-size: 1.2em;
+    font-size: 1em;
     font-weight: bold;
-    margin-top: 20px;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    min-width: 120px;
+    justify-content: center;
 }
 
-.upload-btn:hover {
+.upload-btn:hover, .help-btn:hover {
     background: var(--rimworld-darker);
     border-color: var(--rimworld-gold);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
 }
 
-.upload-btn:active {
+.upload-btn:active, .help-btn:active {
     transform: translateY(0);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-.upload-section {
-    margin-bottom: 40px;
+.help-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.help-content {
+    background: var(--rimworld-darker);
+    border: 2px solid var(--rimworld-border);
+    border-radius: 4px;
+    padding: 30px;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.help-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #000000;
+    color: var(--rimworld-red);
+    border: 1px solid var(--rimworld-border);
+    border-radius: 4px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.help-close:hover {
+    background: var(--rimworld-darker);
+    border-color: var(--rimworld-red);
+}
+
+.help-content h2 {
+    color: var(--rimworld-gold);
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    padding-right: 40px;
+}
+
+.help-content h3 {
+    color: var(--rimworld-gold);
+    font-size: 1.2em;
+    margin: 20px 0 10px 0;
+}
+
+.help-content ul {
+    color: var(--rimworld-text);
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+.help-content li {
+    margin-bottom: 5px;
+    line-height: 1.4;
 }
 
 .drop-zone {
@@ -96,6 +213,7 @@ body {
     transition: all 0.3s ease;
     position: relative;
     display: none;
+    backdrop-filter: blur(10px);
 }
 
 .drop-zone.fullscreen {
@@ -171,9 +289,10 @@ body {
     background: var(--rimworld-darker);
     padding: 15px 20px;
     border-radius: 4px;
-    margin-top: 20px;
+    margin-bottom: 20px;
     border-left: 4px solid var(--rimworld-green);
     border: 1px solid var(--rimworld-border);
+    backdrop-filter: blur(10px);
 }
 
 .clear-btn {
@@ -199,6 +318,8 @@ body {
     padding: 30px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     border: 2px solid var(--rimworld-border);
+    backdrop-filter: blur(10px);
+    margin-top: 20px;
 }
 
 .results-header {
@@ -300,12 +421,23 @@ tbody tr:hover {
 
 /* Responsive design */
 @media (max-width: 768px) {
-    .container {
+    body {
         padding: 10px;
     }
     
-    .header h1 {
+    .info {
+        padding: 0 20px;
+        margin: 80px 0 20px 0;
+    }
+    
+    .info h1 {
         font-size: 2em;
+    }
+    
+    .upload-btn, .help-btn {
+        position: static;
+        margin: 10px 5px;
+        display: inline-block;
     }
     
     .results-header {
@@ -325,6 +457,12 @@ tbody tr:hover {
     th, td {
         padding: 8px 5px;
         font-size: 0.9em;
+    }
+    
+    .help-content {
+        margin: 20px;
+        max-width: calc(100vw - 40px);
+        max-height: calc(100vh - 40px);
     }
 }
 

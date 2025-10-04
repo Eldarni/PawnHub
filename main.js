@@ -331,6 +331,23 @@ function setupFileInputHandler() {
     });
 }
 
+
+
+//
+document.querySelector('button[data-action="show-help"]').addEventListener('click', () => {
+    document.querySelector('[data-name="help-modal"]').style.display = null;
+});
+
+//close the model, by clicking anywhere on the background
+document.querySelector('[data-name="help-modal"]').addEventListener('click', (e) => {
+    if (e.target === document.querySelector('[data-name="help-modal"]')) {
+        document.querySelector('[data-name="help-modal"]').style.display = 'none';
+    }
+});
+
+
+
+
 function setupButtonHandlers() {
     elements.clearBtn.addEventListener('click', clearFile);
     elements.downloadBtn.addEventListener('click', downloadCSV);
