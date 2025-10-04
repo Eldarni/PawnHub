@@ -135,7 +135,6 @@ function handleFile(file) {
     currentFile = file;
     elements.fileName.textContent = file.name;
     elements.fileInfo.style.display = 'flex';
-    hideError();
     
     parseFile(file);
 }
@@ -202,16 +201,10 @@ function clearFile() {
     elements.fileInfo.style.display = 'none';
     elements.resultsSection.style.display = 'none';
     clearLocalStorage();
-    hideError();
 }
 
 function showError(message) {
-    elements.errorText.textContent = message;
-    elements.errorMessage.style.display = 'block';
-}
-
-function hideError() {
-    elements.errorMessage.style.display = 'none';
+    alert(message); //TODO:make better
 }
 
 function showLoading() {
