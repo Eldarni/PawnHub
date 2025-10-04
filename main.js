@@ -194,50 +194,6 @@ function createSkillCell(skillData) {
     return cell;
 }
 
-// CSV functions
-function generateCSV() {
-    const headers = ['Name', 'Shooting', 'Melee', 'Construction', 'Mining', 'Cooking', 'Plants', 'Animals', 'Crafting', 'Artistic', 'Medicine', 'Social', 'Intellectual'];
-    const skills = ['shooting', 'melee', 'construction', 'mining', 'cooking', 'plants', 'animals', 'crafting', 'artistic', 'medicine', 'social', 'intellectual'];
-    
-    let csv = headers.join(',') + '\n';
-    
-    pawnsData.forEach(pawn => {
-        const row = [pawn.name];
-        
-        skills.forEach(skill => {
-            const value = `${pawn[skill].level}${'*'.repeat(pawn[skill].passion)}`;
-            row.push(value);
-        });
-        
-        csv += row.map(value => `"${value}"`).join(',') + '\n';
-    });
-    
-    return csv;
-}
-
-function downloadCSV() {
-    if (pawnsData.length === 0) {
-        showError('No data to download');
-        return;
-    }
-    
-    const csvContent = generateCSV();
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    
-    if (link.download !== undefined) {
-        const url = URL.createObjectURL(blob);
-        link.setAttribute('href', url);
-        link.setAttribute('download', `rimworld-pawns-${new Date().toISOString().split('T')[0]}.csv`);
-        link.style.visibility = 'hidden';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    }
-}
-
-
-
 // UI state functions
 function clearFile() {
     currentFile = null;
@@ -334,7 +290,6 @@ function setupFileInputHandler() {
 //
 function setupButtonHandlers() {
     elements.clearBtn.addEventListener('click', clearFile);
-    elements.downloadBtn.addEventListener('click', downloadCSV);
     elements.manualUploadBtn.addEventListener('click', () => {
         elements.fileInput.click();
     });
@@ -376,6 +331,46 @@ function setupHelpButton() {
 }
 
 //
+function setupDownloadButton() {
+    document.querySelector('button[data-action="download-csv"]').addEventListener('click', () => {
+
+        //
+        const headers = ['Name', 'Shooting', 'Melee', 'Construction', 'Mining', 'Cooking', 'Plants', 'Animals', 'Crafting', 'Artistic', 'Medicine', 'Social', 'Intellectual'];
+        const skills  = ['shooting', 'melee', 'construction', 'mining', 'cooking', 'plants', 'animals', 'crafting', 'artistic', 'medicine', 'social', 'intellectual'];
+        
+        //
+        let csv = headers.join(',') + '\n';
+        
+        //
+        pawnsData.forEach(pawn => {
+            const row = [pawn.name];
+            
+            skills.forEach(skill => {
+                const value = `${pawn[skill].level}${'*'.repeat(pawn[skill].passion)}`;
+                row.push(value);
+            });
+            
+            csv += row.map(value => `"${value}"`).join(',') + '\n';
+        });
+
+        //
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        
+        if (link.download !== undefined) {
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `rimworld-pawns-${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+    });
+}
+
+//
 function loadSavedDataOnStartup() {
     const { savedPawns, savedFileInfo } = loadSavedData();
     
@@ -394,5 +389,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setupFileInputHandler();
     setupButtonHandlers();
     setupHelpButton();
+    setupDownloadButton();
     loadSavedDataOnStartup();
 });
