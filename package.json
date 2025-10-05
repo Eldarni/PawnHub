@@ -1,5 +1,5 @@
 {
-    "name": "rimworld-pawn-extractor",
+    "name": "pawnhub",
     "version": "1.0.0",
     "description": "A web application for extracting pawn information from RimWorld save files",
     "type": "module",
